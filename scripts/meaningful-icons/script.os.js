@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Meaningful Icons for GitHub
-// @version      1.0.0
+// @version      1.0.1
 // @description  Replaces GitHub's generic file and folder icons with type-aware Material icons.
 // @match        https://github.com/*/*
 // ==/UserScript==
@@ -46,7 +46,7 @@ https://developers.google.com/fonts/docs/material_icons#licensing
 
 const VERSION = '5.38.1';
 const SOURCES = [
-  'https://raw.githubusercontent.com/GetOpenScript/GitHub.openscript/main/meaningful-icons',
+  'https://raw.githubusercontent.com/GetOpenScript/Store/main/scripts/meaningful-icons',
   `https://cdn.jsdelivr.net/npm/material-icon-theme@${VERSION}`,
 ];
 const MARK = 'data-openscript-meaningful-icon';

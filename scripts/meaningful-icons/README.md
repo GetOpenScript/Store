@@ -11,6 +11,6 @@ Replaces GitHub's generic file and folder icons with Material icons that show wh
 
 ## Where the icons come from
 
-Icons load from [GitHub.openscript](https://github.com/GetOpenScript/GitHub.openscript/tree/main/meaningful-icons), with the pinned `material-icon-theme@5.38.1` npm package on jsDelivr as a fallback.
+The icons are the unmodified files of the [`material-icon-theme` 5.38.1](https://www.npmjs.com/package/material-icon-theme/v/5.38.1) npm package. They load from this script's own folder, with the same package on jsDelivr as a fallback.
 
-Based on [Material Icons for GitHub](https://github.com/material-extensions/material-icons-browser-extension) and [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme), both under the MIT License.
+Based on [Material Icons for GitHub](https://github.com/material-extensions/material-icons-browser-extension) and [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme), both under the [MIT License](LICENSE-MIT.txt). Many of the icons come from Material Design Icons and Material Symbols, which generally use the [Apache License 2.0](LICENSE-APACHE-2.0.txt). Logos belong to their owners and may have their own terms.
