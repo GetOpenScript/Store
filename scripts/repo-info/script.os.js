@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         Display Repo Info and File Sizes for GitHub
-// @version      1.1.1
+// @version      1.1.2
 // @description  Displays repository disk usage, age, and individual file sizes on GitHub.
 // @match        https://github.com/*/*
 // @secret       [GH_PAT]  - Read access to your private repositories
 // ==/UserScript==
 
-const ROW_ID = 'openscript-repo-info-about';
+const ROW_CLASS = 'openscript-repo-info-about';
 const STYLE_ID = 'openscript-repo-info-style';
 const SIZE_CLASS = 'openscript-file-size';
 const RECENT_CLASS = 'openscript-recent-commit';
@@ -19,12 +19,12 @@ const ensureStyles = () => {
   const style = document.createElement('style');
   style.id = STYLE_ID;
   style.textContent = `
-    #${ROW_ID} {
+    .${ROW_CLASS} {
       display: grid;
       gap: var(--base-size-8, 8px);
       margin: var(--base-size-12, 12px) 0 var(--base-size-16, 16px);
     }
-    #${ROW_ID} > div { min-height: 20px; }
+    .${ROW_CLASS} > div { min-height: 20px; }
     .${RECENT_CLASS} {
       color: var(--fgColor-severe, var(--color-severe-fg, #bc4c00)) !important;
     }
@@ -65,7 +65,7 @@ const getHeaders = () => {
   };
 };
 
-const fetchRepoInfo = async ({ owner, repo }) => {
+const loadRepoInfo = async ({ owner, repo }) => {
   try {
     const res = await fetch(`https://api.github.com/repos/${owner}/${repo}`, {
       headers: getHeaders(),
@@ -94,6 +94,9 @@ const fetchRepoInfo = async ({ owner, repo }) => {
   }
 };
 
+const repoInfos = {};
+const fetchRepoInfo = (key, info) => repoInfos[key] ||= loadRepoInfo(info);
+
 const decode = value => {
   try { return decodeURIComponent(value); }
   catch { return value; }
@@ -120,27 +123,26 @@ const getCodeView = () => {
   }
 };
 
-const findAboutHeading = () => [...document.querySelectorAll('h2')].find(h =>
-  /^\s*About\s*$/i.test(h.textContent) &&
-  h.closest('[data-component="SplitPageLayout.Pane"], .Layout-sidebar, .BorderGrid')
+// GitHub has two About sections: one in the sidebar, and one at the top that only shows on narrow screens
+const findAboutHeadings = () => [...document.querySelectorAll('h2')].filter(h =>
+  /^\s*About\s*$/i.test(h.textContent) && !h.closest('.markdown-body')
 );
 
-const updateAboutInfo = async () => {
+const updateAboutInfo = () => {
   const info = getRepoInfo();
   if (!info) return;
-
   const key = `${info.owner}/${info.repo}`;
-  const existing = document.getElementById(ROW_ID);
-  if (existing?.dataset.repo === key) return;
-  existing?.remove();
-  document.getElementById('openscript-repo-size-about')?.remove();
-  document.getElementById('openscript-repo-size')?.remove();
+  for (const heading of findAboutHeadings()) {
+    const existing = heading.parentElement.querySelector(`.${ROW_CLASS}`);
+    if (existing?.dataset.repo === key) continue;
+    existing?.remove();
+    addAboutInfo(heading, key, info);
+  }
+};
 
-  const heading = findAboutHeading();
-  if (!heading) return;
-
+const addAboutInfo = async (heading, key, info) => {
   const container = document.createElement('div');
-  container.id = ROW_ID;
+  container.className = ROW_CLASS;
   container.dataset.repo = key;
   container.innerHTML = `
     <div class="openscript-size-row text-small color-fg-muted d-flex flex-items-center">
@@ -159,7 +161,7 @@ const updateAboutInfo = async () => {
   const sibling = heading.nextElementSibling;
   (sibling || heading).insertAdjacentElement('afterend', container);
 
-  const res = await fetchRepoInfo(info);
+  const res = await fetchRepoInfo(key, info);
   if (!container.isConnected) return;
   const sRow = container.querySelector('.openscript-size-row');
   const aRow = container.querySelector('.openscript-age-row');
