@@ -14,6 +14,27 @@
       "hash": "336674ffe9a6a8cc9d1e5041186fd3a399566cbd880ddf6eff4db0f0c537f58e"
     },
     {
+      "id": "download-directory",
+      "name": "Download GitHub Directory",
+      "version": "1.0.1",
+      "description": "Adds a rate-limit-friendly directory download option to GitHub.",
+      "matches": [
+        "https://github.com/*/*"
+      ],
+      "requires": [
+        "https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"
+      ],
+      "secrets": [
+        {
+          "key": "GH_PAT",
+          "optional": true,
+          "default": "",
+          "description": "Read access to your private repositories"
+        }
+      ],
+      "hash": "c00ff3fdec5c29ed9a4146e7fcfb6adc47981bb8a872c24eaba9fa785f72a3ea"
+    },
+    {
       "id": "meaningful-icons",
       "name": "Meaningful Icons for GitHub",
       "version": "1.0.0",
@@ -48,6 +69,68 @@
       "requires": [],
       "secrets": [],
       "hash": "5fbd4b604296fa9c7f329b91ef4519836de950ca59d5eeb36ee1d23625ebac91"
+    },
+    {
+      "id": "repo-info",
+      "name": "Display Repo Info and File Sizes for GitHub",
+      "version": "1.1.1",
+      "description": "Displays repository disk usage, age, and individual file sizes on GitHub.",
+      "matches": [
+        "https://github.com/*/*"
+      ],
+      "requires": [],
+      "secrets": [
+        {
+          "key": "GH_PAT",
+          "optional": true,
+          "default": "",
+          "description": "Read access to your private repositories"
+        }
+      ],
+      "hash": "e32afb9184da9fd5cf469916b7391d09b8507050ab8c286c23756754a906ce76"
+    },
+    {
+      "id": "sticky-notes",
+      "name": "Sticky Notes",
+      "version": "1.0.2",
+      "description": "Classic sticky notes on any webpage, pinned to the exact URL and synced to your own SurrealDB.",
+      "matches": [
+        "*://*/*"
+      ],
+      "requires": [],
+      "secrets": [
+        {
+          "key": "SURREAL_URL",
+          "optional": false,
+          "default": "",
+          "description": "Address of your SurrealDB"
+        },
+        {
+          "key": "SURREAL_USER",
+          "optional": false,
+          "default": "",
+          "description": "Database user"
+        },
+        {
+          "key": "SURREAL_PASS",
+          "optional": false,
+          "default": "",
+          "description": "That user's password"
+        },
+        {
+          "key": "SURREAL_NS",
+          "optional": true,
+          "default": "openscript",
+          "description": "Namespace"
+        },
+        {
+          "key": "SURREAL_DB",
+          "optional": true,
+          "default": "sticky_notes",
+          "description": "Database"
+        }
+      ],
+      "hash": "214da7704aae4d5ca37f192ce7d8e84829150bb6cbabf94bf5d42e9cce462261"
     }
   ]
 }

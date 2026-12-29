@@ -12,7 +12,15 @@ index.json                  the list OpenScript loads, made by build.mjs
 
 1. Put `script.os.js` and `README.md` in `scripts/<id>/`. Images go in the same folder; the store only shows images from this repo.
 2. Raise `@version` when the code changes. OpenScript updates by version.
-3. Pin an exact version in each `@require`.
-4. Run `node build.mjs` and commit `index.json` too.
+3. Declare every secret the script reads. It can't read any others:
+
+   ```js
+   // @secret       SURREAL_URL              - Required
+   // @secret       [GH_PAT]                 - Optional, undefined until it is set
+   // @secret       [SURREAL_NS=openscript]  - Optional, with a default
+   ```
+
+4. Pin an exact version in each `@require`.
+5. Run `node build.mjs` and commit `index.json` too.
 
 An update that adds a site, library or secret waits for each user to accept it, even with auto-update on.
