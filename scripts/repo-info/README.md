@@ -2,7 +2,7 @@
 
 Adds the details GitHub leaves out of a repository page.
 
-- Total size and age of the repository in the **About** sidebar. Hover over the age for the exact date.
+- Total size and age of the repository in the **About** sidebar. Hover over or tap either one for the exact value.
 - A size beside each file, in the root and in folders.
 - Commits from the past 30 days in orange.
 - Keeps working as you move between pages.

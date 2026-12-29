@@ -1,6 +1,6 @@
 // ==UserScript==
 // @name         Display Repo Info and File Sizes for GitHub
-// @version      1.1.2
+// @version      1.2.0
 // @description  Displays repository disk usage, age, and individual file sizes on GitHub.
 // @match        https://github.com/*/*
 // @secret       [GH_PAT]  - Read access to your private repositories
@@ -19,12 +19,33 @@ const ensureStyles = () => {
   const style = document.createElement('style');
   style.id = STYLE_ID;
   style.textContent = `
-    .${ROW_CLASS} {
-      display: grid;
-      gap: var(--base-size-8, 8px);
-      margin: var(--base-size-12, 12px) 0 var(--base-size-16, 16px);
+    .${ROW_CLASS} { margin: var(--base-size-8, 8px) 0 var(--base-size-12, 12px); }
+    .${ROW_CLASS} > button {
+      min-height: 28px;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-family: inherit;
+      text-align: start;
+      cursor: pointer;
     }
-    .${ROW_CLASS} > div { min-height: 20px; }
+    .${ROW_CLASS} > [popover] {
+      inset: auto;
+      position-area: bottom span-right;
+      position-try-fallbacks: flip-block, bottom span-left;
+      width: max-content;
+      max-width: calc(100vw - 32px);
+      margin: 2px 0;
+      padding: 6px 10px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--bgColor-emphasis, #25292e);
+      color: var(--fgColor-onEmphasis, #fff);
+      font-size: 12px;
+      white-space: pre-line;
+    }
+    /* upwards, so it doesn't cover the age */
+    .openscript-size-row + [popover] { position-area: top span-right; position-try-fallbacks: top span-left; }
     .${RECENT_CLASS} {
       color: var(--fgColor-severe, var(--color-severe-fg, #bc4c00)) !important;
     }
@@ -81,12 +102,13 @@ const loadRepoInfo = async ({ owner, repo }) => {
     return {
       size: {
         text: kb ? formatBytes(kb * 1024) : '0 KB (calculating...)',
-        tip: kb ? `Total repository disk usage (including full git history): ${kb.toLocaleString()} KB`
+        tip: kb ? `${kb.toLocaleString()} KB in total\nIncludes the full git history`
           : 'GitHub is still calculating disk usage for this repository',
       },
       age: created ? {
         text: formatAge(created),
-        tip: `Created: ${new Date(created).toLocaleString(undefined, { dateStyle: 'full', timeStyle: 'long' })}`,
+        tip: `Created: ${new Date(created).toLocaleDateString(undefined, { dateStyle: 'full' })}\n${
+          new Date(created).toLocaleTimeString(undefined, { timeStyle: 'long' })}`,
       } : null,
     };
   } catch {
@@ -140,23 +162,33 @@ const updateAboutInfo = () => {
   }
 };
 
+// The exact value: on hover with a mouse, and in a popup on tap or click
+const setTip = (row, text) => {
+  row.title = text;
+  const tip = document.createElement('div');
+  tip.popover = 'auto';
+  tip.textContent = text;
+  row.after(tip);
+  row.popoverTargetElement = tip;
+};
+
 const addAboutInfo = async (heading, key, info) => {
   const container = document.createElement('div');
   container.className = ROW_CLASS;
   container.dataset.repo = key;
   container.innerHTML = `
-    <div class="openscript-size-row text-small color-fg-muted d-flex flex-items-center">
+    <button type="button" class="openscript-size-row text-small color-fg-muted d-flex flex-items-center">
       <svg aria-hidden="true" height="16" viewBox="0 0 16 16" width="16" class="octicon octicon-database mr-2 color-fg-muted" fill="currentColor">
         <path d="M1 3.5c0-.83.67-1.5 1.5-1.5h11c.83 0 1.5.67 1.5 1.5v9c0 .83-.67 1.5-1.5 1.5h-11A1.5 1.5 0 0 1 1 12.5v-9Zm1.5-.5a.5.5 0 0 0-.5.5V5h12V3.5a.5.5 0 0 0-.5-.5h-11ZM14 6H2v2h12V6Zm0 3H2v3.5a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V9Z"></path>
       </svg>
       <span><strong class="size-val color-fg-default font-semibold">calculating...</strong> repo size</span>
-    </div>
-    <div class="openscript-age-row text-small color-fg-muted d-flex flex-items-center">
+    </button>
+    <button type="button" class="openscript-age-row text-small color-fg-muted d-flex flex-items-center">
       <svg aria-hidden="true" height="16" viewBox="0 0 16 16" width="16" class="octicon octicon-history mr-2 color-fg-muted" fill="currentColor">
         <path d="m.427 1.927 1.215 1.215a8.002 8.002 0 1 1-1.6 5.685.75.75 0 1 1 1.493-.154 6.5 6.5 0 1 0 1.18-4.458l1.358 1.358A.25.25 0 0 1 3.896 6H.25A.25.25 0 0 1 0 5.75V2.104a.25.25 0 0 1 .427-.177ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z"></path>
       </svg>
       <span><strong class="age-val color-fg-default font-semibold">calculating...</strong> repo age</span>
-    </div>`;
+    </button>`;
 
   const sibling = heading.nextElementSibling;
   (sibling || heading).insertAdjacentElement('afterend', container);
@@ -167,14 +199,14 @@ const addAboutInfo = async (heading, key, info) => {
   const aRow = container.querySelector('.openscript-age-row');
   if (res.err) {
     sRow.querySelector('.size-val').textContent = res.err;
-    sRow.title = res.tip;
+    setTip(sRow, res.tip);
     aRow.remove();
   } else {
     sRow.querySelector('.size-val').textContent = res.size.text;
-    sRow.title = res.size.tip;
+    setTip(sRow, res.size.tip);
     if (res.age) {
       aRow.querySelector('.age-val').textContent = res.age.text;
-      aRow.title = res.age.tip;
+      setTip(aRow, res.age.tip);
     } else aRow.remove();
   }
 };
