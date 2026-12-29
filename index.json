@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "scripts": [
+    {
+      "id": "better-share-button",
+      "name": "Better Share Button",
+      "version": "1.0.0",
+      "description": "Clicking Share on YouTube instantly copies a clean video link with the si tracking parameter stripped.",
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "requires": [],
+      "secrets": [],
+      "hash": "336674ffe9a6a8cc9d1e5041186fd3a399566cbd880ddf6eff4db0f0c537f58e"
+    },
+    {
+      "id": "meaningful-icons",
+      "name": "Meaningful Icons for GitHub",
+      "version": "1.0.0",
+      "description": "Replaces GitHub's generic file and folder icons with type-aware Material icons.",
+      "matches": [
+        "https://github.com/*/*"
+      ],
+      "requires": [],
+      "secrets": [],
+      "hash": "ae899e1412830d03a6e97add7674b7bef0bd0cfedcca7a7a1be423a0e172c1dd"
+    },
+    {
+      "id": "openrouter-info",
+      "name": "OpenRouter Model Info",
+      "version": "1.1.0",
+      "description": "Shows supported reasoning efforts and model-specific generation defaults on OpenRouter model pages and cards.",
+      "matches": [
+        "https://openrouter.ai/*"
+      ],
+      "requires": [],
+      "secrets": [],
+      "hash": "70964077150c8298032a1cd0bb8d89dac9ebac71346587b3c28f6f9a336f30ef"
+    },
+    {
+      "id": "reddit-top-comments",
+      "name": "Top Comment Sort",
+      "version": "1.0.0",
+      "description": "Opens every Reddit post with its comments sorted by Top, while still letting you pick another sort.",
+      "matches": [
+        "https://www.reddit.com/*"
+      ],
+      "requires": [],
+      "secrets": [],
+      "hash": "5fbd4b604296fa9c7f329b91ef4519836de950ca59d5eeb36ee1d23625ebac91"
+    }
+  ]
+}
