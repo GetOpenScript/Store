@@ -37,14 +37,14 @@
     {
       "id": "meaningful-icons",
       "name": "Meaningful Icons for GitHub",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "Replaces GitHub's generic file and folder icons with type-aware Material icons.",
       "matches": [
         "https://github.com/*/*"
       ],
       "requires": [],
       "secrets": [],
-      "hash": "d24342ded84adcca6a7cd8bfaec58e29c97a80f01df89281e4fa12806762098c"
+      "hash": "0f7714a5cfdd6c2415a71ed1104dfe3ebaac99e8789558f874be4b7a90825dee"
     },
     {
       "id": "openrouter-info",
