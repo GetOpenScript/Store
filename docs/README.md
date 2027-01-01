@@ -24,3 +24,7 @@ index.json                  the list OpenScript loads, made by build.mjs
 5. Run `node build.mjs` and commit `index.json` too.
 
 An update that adds a site, library or secret waits for each user to accept it, even with auto-update on.
+
+## License
+
+[WTFPL](../LICENSE), except [Meaningful Icons](../scripts/meaningful-icons), which builds on other projects and keeps [their licenses](../scripts/meaningful-icons/README.md#where-the-icons-come-from).
